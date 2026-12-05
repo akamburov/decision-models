@@ -49,4 +49,4 @@
 - [x] Laya container built and measured (multilingual only; ~195 ms EN / ~220 ms BG on CPU on 5 Dec, 1.8 GB RAM). See `demo/bench/RESULTS.md`
 - [x] Full deck: `slides/slides.md`, 30 slides (5 of them memes), Bulgarian speaker notes, teal accent. `npm run dev` / `npm run export:pdf`
 - [ ] Rehearse (Qwen worked on 5 Dec; scenario 2 takes 10–18 s on the LLM side, keep Replay ready)
-- [ ] Commit and push (waiting for your OK)
+- [x] Commit and push
