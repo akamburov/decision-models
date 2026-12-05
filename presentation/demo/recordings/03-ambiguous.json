@@ -1,0 +1,221 @@
+{
+  "scenario_id": "03-ambiguous",
+  "state": "The invoice shows 3 seats but we only use 2. Can you look at it before our renewal next month?",
+  "questions": {
+    "team": {
+      "type": "choice",
+      "instructions": "Which team should handle this ticket?",
+      "criteria": {
+        "billing": "Payments, invoices and refunds",
+        "technical": "Bugs and outages",
+        "sales": "Questions before buying",
+        "subscriptions": "Plans, renewals and cancellations"
+      }
+    },
+    "urgency": {
+      "type": "score",
+      "instructions": "How urgent is this ticket?",
+      "criteria": [
+        "routine",
+        "today",
+        "now"
+      ]
+    },
+    "refund": {
+      "type": "noul",
+      "instructions": "Does the customer ask for a refund?"
+    }
+  },
+  "results": [
+    {
+      "name": "pplx",
+      "label": "pplx-decider v1.3",
+      "where": "Munito · EU cloud",
+      "model": "perplexity-ai/pplx-decider-v1.3",
+      "ok": true,
+      "ms": 275,
+      "usage": {
+        "input": 173,
+        "output": 0
+      },
+      "cost_usd": 3.46e-06,
+      "answers": {
+        "team": {
+          "type": "choice",
+          "answer": "billing",
+          "probabilities": {
+            "billing": 0.8326360626841715,
+            "technical": 0.0019848072981298714,
+            "sales": 0.0023723732037175533,
+            "subscriptions": 0.16300675681398116
+          },
+          "confidence": 0.7768480835788952,
+          "gate_confidence": 0.7768480835788952
+        },
+        "urgency": {
+          "type": "score",
+          "answer": "routine",
+          "score": 0.030234457249169264,
+          "probabilities": {
+            "routine": 0.978770114955974,
+            "today": 0.012225312838882667,
+            "now": 0.009004572205143299
+          },
+          "confidence": 0.9546483141262461,
+          "gate_confidence": 0.9546483141262461
+        },
+        "refund": {
+          "type": "noul",
+          "answer": "no",
+          "probabilities": {
+            "yes": 0.06919663169954954,
+            "no": 0.9308033683004504
+          },
+          "gate_confidence": 0.9308033683004504
+        }
+      }
+    },
+    {
+      "name": "laya",
+      "label": "Laya multilingual",
+      "where": "This laptop · CPU",
+      "model": "multilingual",
+      "ok": true,
+      "ms": 303,
+      "usage": {
+        "input": 179,
+        "output": 0
+      },
+      "cost_usd": 0.0,
+      "answers": {
+        "team": {
+          "type": "choice",
+          "answer": "billing",
+          "probabilities": {
+            "billing": 1.0,
+            "technical": 0.0,
+            "sales": 0.0,
+            "subscriptions": 0.0
+          },
+          "confidence": 1.0,
+          "gate_confidence": 1.0
+        },
+        "urgency": {
+          "type": "score",
+          "answer": "now",
+          "score": 1.7843,
+          "probabilities": {
+            "routine": 0.0229,
+            "today": 0.17,
+            "now": 0.8072
+          },
+          "confidence": 0.4898,
+          "gate_confidence": 0.4898
+        },
+        "refund": {
+          "type": "noul",
+          "answer": "no",
+          "probabilities": {
+            "yes": 0.0026,
+            "no": 0.9974
+          },
+          "gate_confidence": 0.9974
+        }
+      }
+    },
+    {
+      "name": "llm",
+      "label": "LLM (JSON prompt)",
+      "where": "Munito · EU cloud",
+      "ok": true,
+      "model": "qwen/qwen3.8-27b",
+      "ms": 5277,
+      "raw": "{\n  \"team\": \"billing\",\n  \"urgency\": \"routine\",\n  \"refund\": false\n}",
+      "parsed": {
+        "team": "billing",
+        "urgency": "routine",
+        "refund": false
+      },
+      "usage": {
+        "input": 205,
+        "output": 456,
+        "reasoning": 428
+      },
+      "cost_usd": 0.0012722,
+      "fallbacks": [],
+      "answers": {
+        "team": {
+          "type": "choice",
+          "answer": "billing",
+          "probabilities": null,
+          "gate_confidence": null
+        },
+        "urgency": {
+          "type": "score",
+          "answer": "routine",
+          "probabilities": null,
+          "gate_confidence": null
+        },
+        "refund": {
+          "type": "noul",
+          "answer": "no",
+          "probabilities": null,
+          "gate_confidence": null
+        }
+      },
+      "parse_ok": true
+    }
+  ],
+  "gate": {
+    "primary": "pplx",
+    "threshold": 0.9,
+    "decisions": {
+      "team": {
+        "action": "escalate",
+        "confidence": 0.7768480835788952,
+        "answer": "billing"
+      },
+      "urgency": {
+        "action": "act",
+        "confidence": 0.9546483141262461,
+        "answer": "routine"
+      },
+      "refund": {
+        "action": "act",
+        "confidence": 0.9308033683004504,
+        "answer": "no"
+      }
+    }
+  },
+  "escalation": {
+    "questions": [
+      "team"
+    ],
+    "ok": true,
+    "model": "qwen/qwen3.8-27b",
+    "ms": 3654,
+    "raw": "{\n  \"team\": {\n    \"answer\": \"billing\",\n    \"reasoning\": \"The customer is reporting an invoice discrepancy about seat count and potential overcharge, which falls under payments, invoices, and refunds. The renewal timing is relevant, but the primary issue is billing accuracy.\"\n  }\n}",
+    "parsed": {
+      "team": {
+        "answer": "billing",
+        "reasoning": "The customer is reporting an invoice discrepancy about seat count and potential overcharge, which falls under payments, invoices, and refunds. The renewal timing is relevant, but the primary issue is billing accuracy."
+      }
+    },
+    "usage": {
+      "input": 200,
+      "output": 348,
+      "reasoning": 280
+    },
+    "cost_usd": 0.0009796,
+    "fallbacks": [],
+    "answers": {
+      "team": {
+        "answer": "billing",
+        "reasoning": "The customer is reporting an invoice discrepancy about seat count and potential overcharge, which falls under payments, invoices, and refunds. The renewal timing is relevant, but the primary issue is billing accuracy."
+      }
+    }
+  },
+  "wall_ms": 5278,
+  "recorded_at": "2026-12-05 12:29:52",
+  "replayed": false
+}

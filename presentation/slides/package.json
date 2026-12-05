@@ -1,0 +1,20 @@
+{
+  "name": "decision-models-slides",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --open=false",
+    "build": "slidev build",
+    "export": "slidev export",
+    "export:png": "slidev export --format png --output exports/png --range 1-30",
+    "export:pdf": "slidev export --format pdf --output exports/deck.pdf"
+  },
+  "dependencies": {
+    "@slidev/cli": "latest",
+    "@slidev/theme-default": "^0.25.0"
+  },
+  "devDependencies": {
+    "playwright-chromium": "latest",
+    "qrcode": "^1.5.4"
+  }
+}

@@ -1,0 +1,45 @@
+# Start:  ./run.sh          → http://localhost:8080
+# Stop:   ./run.sh down
+name: decision-demo
+
+services:
+  laya:
+    image: localhost/laya-local:latest
+    build:
+      context: ./laya
+      dockerfile: Containerfile
+    container_name: laya
+    environment:
+      LAYA_MODELS: multilingual
+      LAYA_DEFAULT_MODEL: multilingual
+      LAYA_MAX_LOADED: "1"
+      LAYA_AUTO_TASK: "0"
+    volumes:
+      - laya-hf:/models
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  app:
+    image: localhost/decision-demo-app:latest
+    build:
+      context: ./app
+      dockerfile: Containerfile
+    container_name: decision-demo-app
+    env_file: .env
+    environment:
+      LAYA_URL: http://laya:8000/v1/systemone
+      DEMO_CONFIG: /app/config.yaml
+      DEMO_SCENARIOS: /app/scenarios
+      DEMO_RECORDINGS: /app/recordings
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./scenarios:/app/scenarios:ro
+      - ./recordings:/app/recordings
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - laya
+
+volumes:
+  laya-hf:
+    name: laya-hf      # created on first start, reused afterwards

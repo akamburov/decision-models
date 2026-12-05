@@ -1,0 +1,33 @@
+# Demo configuration. Secrets come from .env (MUNITO_API_KEY), never from this file.
+endpoints:
+  pplx:
+    label: pplx-decider v1.3
+    where: Munito · EU cloud
+    kind: systemone
+    url: https://api.eu.munito.ai/inference/v1/systemone
+    model: perplexity-ai/pplx-decider-v1.3
+    auth_env: MUNITO_API_KEY
+    price_per_m: {input: 0.02, output: 0.0}
+  laya:
+    label: Laya multilingual
+    where: This laptop · CPU
+    kind: systemone
+    url: http://127.0.0.1:8000/v1/systemone   # overridden by LAYA_URL in compose
+    url_env: LAYA_URL
+    model: multilingual
+    price_per_m: {input: 0.0, output: 0.0}
+
+llm:
+  label: LLM (JSON prompt)
+  where: Munito · EU cloud
+  url: https://api.eu.munito.ai/inference/v1/chat/completions
+  auth_env: MUNITO_API_KEY
+  models:                         # tried in order; the next one is used on quota/5xx errors
+    - id: qwen/qwen3.8-27b
+      price_per_m: {input: 0.20, output: 2.70}
+    - id: google/gemma-4-12b
+      price_per_m: {input: 0.11, output: 0.33}
+
+policy:
+  primary: pplx                   # whose answers the gate acts on
+  threshold: 0.90                 # act if confidence >= threshold, else escalate

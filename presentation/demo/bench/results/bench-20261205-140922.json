@@ -1,0 +1,294 @@
+{
+  "started": "2026-12-05T14:09:01",
+  "runs": 20,
+  "data": {
+    "laya/en": {
+      "warmup_ms": 245,
+      "median_ms": 195,
+      "p95_ms": 203,
+      "min_ms": 189,
+      "answers": {
+        "team": "billing p=1.00 conf=0.99",
+        "urgency": "1.82 conf=0.54",
+        "refund": "0.98"
+      },
+      "routing": {
+        "model": "multilingual",
+        "repo": "convaiinnovations/laya/multilingual",
+        "reason": "explicit model='multilingual'",
+        "detection": null,
+        "workflow": null
+      },
+      "usage": {
+        "input_tokens": 135,
+        "output_tokens": 0,
+        "state_tokens": 12,
+        "state_tokens_dropped": 0,
+        "truncated": false,
+        "truncated_questions": []
+      },
+      "raw": {
+        "model": "laya-rl-agent",
+        "answers": {
+          "team": {
+            "type": "choice",
+            "choice": "billing",
+            "probabilities": {
+              "billing": 0.9985,
+              "technical": 0.0009,
+              "sales": 0.0006
+            },
+            "confidence": 0.9887,
+            "answer_confidence": 0.9985,
+            "action": {
+              "act_probability": 1.0
+            },
+            "x_jev_confidence": 0.9977
+          },
+          "urgency": {
+            "type": "score",
+            "score": 1.8151,
+            "legend": {
+              "0": "routine",
+              "1": "today",
+              "2": "now"
+            },
+            "probabilities": {
+              "0": 0.0177,
+              "1": 0.1495,
+              "2": 0.8328
+            },
+            "confidence": 0.5377,
+            "answer_confidence": 0.8328,
+            "action": {
+              "act_probability": 1.0
+            },
+            "x_jev_confidence": 0.7227
+          },
+          "refund": {
+            "type": "noul",
+            "noul": 0.984,
+            "confidence": 0.984,
+            "answer_confidence": 0.984,
+            "action": {
+              "act_probability": 1.0
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 135,
+          "output_tokens": 0,
+          "state_tokens": 12,
+          "state_tokens_dropped": 0,
+          "truncated": false,
+          "truncated_questions": []
+        },
+        "routing": {
+          "model": "multilingual",
+          "repo": "convaiinnovations/laya/multilingual",
+          "reason": "explicit model='multilingual'",
+          "detection": null,
+          "workflow": null
+        }
+      }
+    },
+    "laya/bg": {
+      "warmup_ms": 219,
+      "median_ms": 222,
+      "p95_ms": 229,
+      "min_ms": 215,
+      "answers": {
+        "team": "billing p=0.89 conf=0.63",
+        "urgency": "1.71 conf=0.40",
+        "refund": "1.00"
+      },
+      "routing": {
+        "model": "multilingual",
+        "repo": "convaiinnovations/laya/multilingual",
+        "reason": "explicit model='multilingual'",
+        "detection": null,
+        "workflow": null
+      },
+      "usage": {
+        "input_tokens": 177,
+        "output_tokens": 0,
+        "state_tokens": 26,
+        "state_tokens_dropped": 0,
+        "truncated": false,
+        "truncated_questions": []
+      },
+      "raw": {
+        "model": "laya-rl-agent",
+        "answers": {
+          "team": {
+            "type": "choice",
+            "choice": "billing",
+            "probabilities": {
+              "billing": 0.8886,
+              "technical": 0.0244,
+              "sales": 0.087
+            },
+            "confidence": 0.6285,
+            "answer_confidence": 0.8886,
+            "action": {
+              "act_probability": 1.0
+            },
+            "x_jev_confidence": 0.8329
+          },
+          "urgency": {
+            "type": "score",
+            "score": 1.7082,
+            "legend": {
+              "0": "routine",
+              "1": "today",
+              "2": "now"
+            },
+            "probabilities": {
+              "0": 0.0256,
+              "1": 0.2406,
+              "2": 0.7338
+            },
+            "confidence": 0.3958,
+            "answer_confidence": 0.7338,
+            "action": {
+              "act_probability": 1.0
+            },
+            "x_jev_confidence": 0.5623
+          },
+          "refund": {
+            "type": "noul",
+            "noul": 0.9971,
+            "confidence": 0.9971,
+            "answer_confidence": 0.9971,
+            "action": {
+              "act_probability": 1.0
+            }
+          }
+        },
+        "usage": {
+          "input_tokens": 177,
+          "output_tokens": 0,
+          "state_tokens": 26,
+          "state_tokens_dropped": 0,
+          "truncated": false,
+          "truncated_questions": []
+        },
+        "routing": {
+          "model": "multilingual",
+          "repo": "convaiinnovations/laya/multilingual",
+          "reason": "explicit model='multilingual'",
+          "detection": null,
+          "workflow": null
+        }
+      }
+    },
+    "pplx/en": {
+      "warmup_ms": 340,
+      "median_ms": 303,
+      "p95_ms": 330,
+      "min_ms": 269,
+      "answers": {
+        "team": "billing p=1.00 conf=1.00",
+        "urgency": "1.08 conf=0.82",
+        "refund": "1.00"
+      },
+      "routing": null,
+      "usage": {
+        "input_tokens": 149,
+        "output_tokens": 0
+      },
+      "raw": {
+        "model": "perplexity-ai/pplx-decider-v1.3",
+        "answers": {
+          "team": {
+            "type": "choice",
+            "choice": "billing",
+            "probabilities": {
+              "billing": 0.9977913752258225,
+              "technical": 0.0016229573545543919,
+              "sales": 0.0005856674196231308
+            },
+            "confidence": 0.9966870628387339
+          },
+          "urgency": {
+            "type": "score",
+            "score": 1.0770548943060145,
+            "legend": {
+              "0": "routine",
+              "1": "today",
+              "2": "now"
+            },
+            "probabilities": {
+              "0": 0.021327088167665532,
+              "1": 0.8802909293586545,
+              "2": 0.09838198247367999
+            },
+            "confidence": 0.8204363940379817
+          },
+          "refund": {
+            "type": "noul",
+            "noul": 0.9984566534700062
+          }
+        },
+        "usage": {
+          "input_tokens": 149,
+          "output_tokens": 0
+        }
+      }
+    },
+    "pplx/bg": {
+      "warmup_ms": 266,
+      "median_ms": 296,
+      "p95_ms": 330,
+      "min_ms": 261,
+      "answers": {
+        "team": "billing p=1.00 conf=1.00",
+        "urgency": "1.17 conf=0.74",
+        "refund": "1.00"
+      },
+      "routing": null,
+      "usage": {
+        "input_tokens": 161,
+        "output_tokens": 0
+      },
+      "raw": {
+        "model": "perplexity-ai/pplx-decider-v1.3",
+        "answers": {
+          "team": {
+            "type": "choice",
+            "choice": "billing",
+            "probabilities": {
+              "billing": 0.9974044015268317,
+              "technical": 0.002093158905627885,
+              "sales": 0.0005024395675404115
+            },
+            "confidence": 0.9961066022902476
+          },
+          "urgency": {
+            "type": "score",
+            "score": 1.1650548864844763,
+            "legend": {
+              "0": "routine",
+              "1": "today",
+              "2": "now"
+            },
+            "probabilities": {
+              "0": 0.004922216413951232,
+              "1": 0.8251006806876213,
+              "2": 0.1699771028984275
+            },
+            "confidence": 0.7376510210314319
+          },
+          "refund": {
+            "type": "noul",
+            "noul": 0.9988033965695844
+          }
+        },
+        "usage": {
+          "input_tokens": 161,
+          "output_tokens": 0
+        }
+      }
+    }
+  }
+}

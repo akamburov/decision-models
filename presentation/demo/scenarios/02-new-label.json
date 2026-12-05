@@ -1,0 +1,27 @@
+{
+  "id": "02-new-label",
+  "title": "2 · New team, no training",
+  "lang": "en",
+  "state": "My plan renewed yesterday, but I cancelled my subscription last week. Please undo the renewal.",
+  "questions": {
+    "team": {
+      "type": "choice",
+      "instructions": "Which team should handle this ticket?",
+      "criteria": {
+        "billing": "Payments, invoices and refunds",
+        "technical": "Bugs and outages",
+        "sales": "Questions before buying",
+        "subscriptions": "Plans, renewals and cancellations"
+      }
+    },
+    "urgency": {
+      "type": "score",
+      "instructions": "How urgent is this ticket?",
+      "criteria": ["routine", "today", "now"]
+    },
+    "refund": {
+      "type": "noul",
+      "instructions": "Does the customer ask for a refund?"
+    }
+  }
+}

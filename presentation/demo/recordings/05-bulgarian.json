@@ -1,0 +1,191 @@
+{
+  "scenario_id": "05-bulgarian",
+  "state": "Приложението не се отваря от сутринта и целият ни екип не може да работи. Моля, помогнете спешно!",
+  "questions": {
+    "team": {
+      "type": "choice",
+      "instructions": "Which team should handle this ticket?",
+      "criteria": {
+        "billing": "Payments, invoices and refunds",
+        "technical": "Bugs and outages",
+        "sales": "Questions before buying"
+      }
+    },
+    "urgency": {
+      "type": "score",
+      "instructions": "How urgent is this ticket?",
+      "criteria": [
+        "routine",
+        "today",
+        "now"
+      ]
+    },
+    "refund": {
+      "type": "noul",
+      "instructions": "Does the customer ask for a refund?"
+    }
+  },
+  "results": [
+    {
+      "name": "pplx",
+      "label": "pplx-decider v1.3",
+      "where": "Munito · EU cloud",
+      "model": "perplexity-ai/pplx-decider-v1.3",
+      "ok": true,
+      "ms": 314,
+      "usage": {
+        "input": 171,
+        "output": 0
+      },
+      "cost_usd": 3.42e-06,
+      "answers": {
+        "team": {
+          "type": "choice",
+          "answer": "technical",
+          "probabilities": {
+            "billing": 0.0009264941144097161,
+            "technical": 0.9977831612425911,
+            "sales": 0.0012903446429991718
+          },
+          "confidence": 0.9966747418638868,
+          "gate_confidence": 0.9966747418638868
+        },
+        "urgency": {
+          "type": "score",
+          "answer": "now",
+          "score": 1.957756151411998,
+          "probabilities": {
+            "routine": 0.0017727896734748782,
+            "today": 0.03869826924105219,
+            "now": 0.9595289410854729
+          },
+          "confidence": 0.936634227117997,
+          "gate_confidence": 0.936634227117997
+        },
+        "refund": {
+          "type": "noul",
+          "answer": "no",
+          "probabilities": {
+            "yes": 0.0006495230408991951,
+            "no": 0.9993504769591008
+          },
+          "gate_confidence": 0.9993504769591008
+        }
+      }
+    },
+    {
+      "name": "laya",
+      "label": "Laya multilingual",
+      "where": "This laptop · CPU",
+      "model": "multilingual",
+      "ok": true,
+      "ms": 293,
+      "usage": {
+        "input": 198,
+        "output": 0
+      },
+      "cost_usd": 0.0,
+      "answers": {
+        "team": {
+          "type": "choice",
+          "answer": "technical",
+          "probabilities": {
+            "billing": 0.0014,
+            "technical": 0.9967,
+            "sales": 0.0018
+          },
+          "confidence": 0.9781,
+          "gate_confidence": 0.9781
+        },
+        "urgency": {
+          "type": "score",
+          "answer": "now",
+          "score": 1.6727,
+          "probabilities": {
+            "routine": 0.0298,
+            "today": 0.2676,
+            "now": 0.7025
+          },
+          "confidence": 0.3577,
+          "gate_confidence": 0.3577
+        },
+        "refund": {
+          "type": "noul",
+          "answer": "no",
+          "probabilities": {
+            "yes": 0.0,
+            "no": 1.0
+          },
+          "gate_confidence": 1.0
+        }
+      }
+    },
+    {
+      "name": "llm",
+      "label": "LLM (JSON prompt)",
+      "where": "Munito · EU cloud",
+      "ok": true,
+      "model": "qwen/qwen3.8-27b",
+      "ms": 1927,
+      "raw": "{\n  \"team\": \"technical\",\n  \"urgency\": \"now\",\n  \"refund\": false\n}",
+      "parsed": {
+        "team": "technical",
+        "urgency": "now",
+        "refund": false
+      },
+      "usage": {
+        "input": 203,
+        "output": 159,
+        "reasoning": 131
+      },
+      "cost_usd": 0.00046990000000000004,
+      "fallbacks": [],
+      "answers": {
+        "team": {
+          "type": "choice",
+          "answer": "technical",
+          "probabilities": null,
+          "gate_confidence": null
+        },
+        "urgency": {
+          "type": "score",
+          "answer": "now",
+          "probabilities": null,
+          "gate_confidence": null
+        },
+        "refund": {
+          "type": "noul",
+          "answer": "no",
+          "probabilities": null,
+          "gate_confidence": null
+        }
+      },
+      "parse_ok": true
+    }
+  ],
+  "gate": {
+    "primary": "pplx",
+    "threshold": 0.9,
+    "decisions": {
+      "team": {
+        "action": "act",
+        "confidence": 0.9966747418638868,
+        "answer": "technical"
+      },
+      "urgency": {
+        "action": "act",
+        "confidence": 0.936634227117997,
+        "answer": "now"
+      },
+      "refund": {
+        "action": "act",
+        "confidence": 0.9993504769591008,
+        "answer": "no"
+      }
+    }
+  },
+  "escalation": null,
+  "wall_ms": 1927,
+  "recorded_at": "2026-12-05 12:30:08",
+  "replayed": false
+}

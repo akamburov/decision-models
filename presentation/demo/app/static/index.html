@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One ticket · two decision models · one LLM</title>
+<style>
+  :root {
+    --accent: #0d9488;        /* single accent colour, shared with the slides */
+    --accent-soft: #ccfbf1;
+    --ink: #111827;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --bg: #f9fafb;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  header { display: flex; align-items: center; gap: 14px; padding: 12px 24px; background: #fff; border-bottom: 1px solid var(--line); flex-wrap: nowrap; }
+  header h1 { font-size: 19px; white-space: nowrap; margin: 0 12px 0 0; font-weight: 600; }
+  header h1 span { color: var(--accent); }
+  label.ctl { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; }
+  select, input[type=range] { font: inherit; }
+  input[type=range], input[type=checkbox] { accent-color: var(--accent); }
+  select { max-width: 270px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  button#run { margin-left: auto; padding: 8px 22px; font: 600 16px system-ui; color: #fff; background: var(--accent); border: 0; border-radius: 8px; cursor: pointer; }
+  button#run:disabled { opacity: .5; cursor: wait; }
+  main { padding: 20px 24px 40px; max-width: 1600px; margin: 0 auto; }
+  .ticket { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; margin-bottom: 18px; }
+  textarea { width: 100%; min-height: 64px; padding: 12px 14px; font: 20px/1.4 system-ui; border: 1px solid var(--line); border-radius: 10px; resize: vertical; background: #fff; }
+  .qs { font-size: 14px; color: var(--muted); max-width: 420px; }
+  .qs b { color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-height: 200px; }
+  .card.primary { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .card h2 { font-size: 17px; margin: 0; }
+  .card .where { font-size: 13px; color: var(--muted); }
+  .metrics { display: flex; gap: 14px; align-items: baseline; margin: 10px 0 6px; }
+  .ms { font-size: 30px; font-weight: 700; }
+  .ms small { font-size: 14px; font-weight: 400; color: var(--muted); }
+  .cost { font-size: 13px; color: var(--muted); }
+  .q { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+  .qhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .qname { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .ans { font-size: 18px; font-weight: 600; }
+  .bar { display: grid; grid-template-columns: 92px 1fr 42px; gap: 8px; align-items: center; font-size: 13px; margin: 3px 0; }
+  .bar .track { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
+  .bar .fill { height: 100%; background: #9ca3af; border-radius: 5px; transition: width .5s; }
+  .bar.top .fill { background: var(--accent); }
+  .bar .p { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .badge.act { background: var(--accent-soft); color: #115e59; }
+  .badge.esc { background: var(--warn-soft); color: var(--warn); }
+  .conf { font-size: 12px; color: var(--muted); }
+  .nop { font-size: 13px; color: var(--muted); font-style: italic; }
+  pre { font-size: 12px; background: var(--bg); padding: 8px; border-radius: 6px; white-space: pre-wrap; word-break: break-word; margin: 8px 0 0; }
+  .err { color: #b91c1c; font-size: 14px; }
+  .panel { margin-top: 18px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; }
+  .panel h3 { margin: 0 0 8px; font-size: 17px; }
+  .gate { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .esc-item { margin: 8px 0; }
+  .esc-item .why { color: var(--muted); }
+  .status { font-size: 13px; color: var(--muted); margin-left: 8px; }
+  .replayed { color: var(--warn); font-weight: 600; }
+  .fallback { font-size: 12px; color: var(--warn); }
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>One ticket · <span>two decision models</span> · one LLM</h1>
+  <label class="ctl">Scenario <select id="scenario"></select></label>
+  <label class="ctl">Gate on <select id="primary"></select></label>
+  <label class="ctl">Threshold <input id="threshold" type="range" min="0.5" max="0.99" step="0.01" style="width:110px"> <b id="thv"></b></label>
+  <label class="ctl"><input id="escalate" type="checkbox" checked> Escalate to LLM</label>
+  <label class="ctl"><input id="replay" type="checkbox"> Replay</label>
+  <button id="run">Run ▶</button>
+</header>
+<main>
+  <div class="ticket">
+    <textarea id="state" spellcheck="false"></textarea>
+    <div class="qs" id="qs"></div>
+  </div>
+  <div class="grid" id="cards"></div>
+  <div id="gatepanel"></div>
+  <div class="status" id="status"></div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+
+// fetch JSON, but show the server's message when the response isn't JSON
+async function getJSON(url, opts) {
+  const r = await fetch(url, opts);
+  const text = await r.text();
+  let data; try { data = JSON.parse(text); } catch { throw new Error(`HTTP ${r.status}: ${text.slice(0, 200)}`); }
+  if (!r.ok) throw new Error(data.detail || `HTTP ${r.status}`);
+  return data;
+}
+let CFG, SCENARIOS = [], current = null;
+
+const fmtCost = (c) => c == null ? "–" : c === 0 ? "$0 (local)" : c < 0.0001 ? "$" + (c * 1e6).toFixed(1) + " per 1M calls" : "$" + c.toFixed(5);
+const perMillion = (c) => c == null ? "" : c === 0 ? "free · on-device" : "$" + (c * 1e6).toFixed(c * 1e6 < 10 ? 2 : 0) + " / 1M tickets";
+const pct = (p) => p == null ? "–" : p.toFixed(2);
+
+function questionsSummary(qs) {
+  return Object.entries(qs).map(([id, q]) => {
+    const opts = q.type === "choice" ? Object.keys(q.criteria).join(" · ")
+               : q.type === "score" ? q.criteria.join(" → ") : "yes / no";
+    return `<div><b>${id}</b> <i>${q.type}</i>: ${opts}</div>`;
+  }).join("");
+}
+
+function bars(probs, top) {
+  if (!probs) return "";
+  return Object.entries(probs).map(([k, v]) =>
+    `<div class="bar ${k === top ? "top" : ""}"><span>${k}</span><div class="track"><div class="fill" style="width:${(v * 100).toFixed(1)}%"></div></div><span class="p">${pct(v)}</span></div>`
+  ).join("");
+}
+
+function gateBadge(a, threshold) {
+  if (a.gate_confidence == null) return "";
+  return a.gate_confidence >= threshold
+    ? `<span class="badge act">✓ act · ${pct(a.gate_confidence)}</span>`
+    : `<span class="badge esc">↗ escalate · ${pct(a.gate_confidence)}</span>`;
+}
+
+function card(r, data) {
+  const primary = r.name === data.gate?.primary;
+  const th = data.gate?.threshold ?? 0.9;
+  if (!r.ok) return `<div class="card"><h2>${r.label}</h2><div class="where">${r.where}</div><p class="err">${r.error}</p></div>`;
+  const isLLM = r.name === "llm";
+  const qs = Object.entries(data.questions).map(([qid, q]) => {
+    const a = (r.answers || {})[qid] || {};
+    let ans = a.answer ?? "–";
+    if (a.type === "score" && a.score != null) ans += ` <span class="conf">(${a.score.toFixed(2)})</span>`;
+    return `<div class="q"><div class="qhead"><span class="qname">${qid}</span>${isLLM ? "" : gateBadge(a, th)}</div>
+      <div class="ans">${ans}</div>${isLLM ? "" : bars(a.probabilities, a.type === "score" ? a.answer : a.answer)}</div>`;
+  }).join("");
+  const extra = isLLM
+    ? `<div class="nop">No probabilities: just text to parse${r.parse_ok === false ? " (parse failed!)" : ""}.</div>
+       ${r.fallbacks?.length ? `<div class="fallback">fell back to ${r.model}</div>` : ""}
+       <pre>${(r.raw || "").replace(/</g, "&lt;")}</pre>`
+    : "";
+  const tokens = r.usage ? `${r.usage.input} in · ${r.usage.output} out tokens` : "";
+  return `<div class="card ${primary ? "primary" : ""}">
+    <h2>${isLLM ? (r.model || r.label) : r.label}</h2><div class="where">${r.where}${primary ? " · <b style='color:var(--accent)'>gate</b>" : ""}</div>
+    <div class="metrics"><span class="ms">${r.ms}<small> ms</small></span></div>
+    <div class="cost">${perMillion(r.cost_usd)}<br>${tokens}</div>
+    ${qs}${extra}</div>`;
+}
+
+function gatePanel(data) {
+  const g = data.gate;
+  if (!g || !Object.keys(g.decisions).length) return "";
+  const prim = CFG.endpoints[g.primary]?.label || g.primary;
+  const items = Object.entries(g.decisions).map(([qid, d]) =>
+    `<span class="badge ${d.action === "act" ? "act" : "esc"}">${qid}: ${d.action === "act" ? "✓ " + d.answer : "↗ escalate"}</span>`).join("");
+  let esc = "";
+  const e = data.escalation;
+  if (e) {
+    if (e.ok) {
+      const rows = e.questions.map((qid) => {
+        const v = (e.answers || {})[qid] || {};
+        const ans = typeof v === "object" ? v.answer : v;
+        return `<div class="esc-item"><b>${qid}</b> → ${ans ?? "?"} <span class="why">— ${v.reasoning || ""}</span></div>`;
+      }).join("");
+      esc = `<div style="margin-top:10px"><b>Escalated to ${e.model}</b> · ${e.ms} ms · ${perMillion(e.cost_usd)}
+             ${e.fallbacks?.length ? `<span class="fallback"> (fell back: ${e.fallbacks.join("; ")})</span>` : ""}${rows}</div>`;
+    } else {
+      esc = `<p class="err">Escalation failed: ${e.error}</p>`;
+    }
+  } else if (Object.values(g.decisions).every((d) => d.action === "act")) {
+    esc = `<div style="margin-top:6px">All answers above the threshold: <b>handled in code</b>, no LLM call needed.</div>`;
+  }
+  return `<div class="panel"><h3>Policy gate: act if ${prim} confidence ≥ ${g.threshold}</h3><div class="gate">${items}</div>${esc}</div>`;
+}
+
+function render(data) {
+  $("#cards").innerHTML = data.results.map((r) => card(r, data)).join("");
+  $("#gatepanel").innerHTML = gatePanel(data);
+  $("#status").innerHTML = (data.replayed ? `<span class="replayed">REPLAY of ${data.recorded_at}</span> · ` : "") +
+    `all models called in parallel · wall time ${data.wall_ms} ms` +
+    (data.recording_error ? ` · <span class="replayed">${data.recording_error}</span>` : "");
+}
+
+function loadScenario(id) {
+  current = SCENARIOS.find((s) => s.id === id);
+  $("#state").value = current.state;
+  $("#qs").innerHTML = questionsSummary(current.questions);
+  $("#cards").innerHTML = ""; $("#gatepanel").innerHTML = ""; $("#status").textContent = "";
+}
+
+async function run() {
+  const btn = $("#run"); btn.disabled = true; $("#status").textContent = "calling models…";
+  const edited = $("#state").value.trim() !== current.state.trim();
+  const body = {
+    scenario_id: edited ? null : current.id, state: $("#state").value.trim(), questions: current.questions,
+    primary: $("#primary").value, threshold: parseFloat($("#threshold").value),
+    escalate: $("#escalate").checked, replay: $("#replay").checked && !edited,
+  };
+  try {
+    render(await getJSON("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }));
+  } catch (e) { $("#status").innerHTML = `<span class="err">${e.message}</span>`; }
+  btn.disabled = false;
+}
+
+(async () => {
+  CFG = await getJSON("/api/config");
+  SCENARIOS = await getJSON("/api/scenarios");
+  $("#scenario").innerHTML = SCENARIOS.map((s) => `<option value="${s.id}">${s.title}</option>`).join("");
+  $("#primary").innerHTML = Object.entries(CFG.endpoints).map(([k, v]) => `<option value="${k}" ${k === CFG.policy.primary ? "selected" : ""}>${v.label}</option>`).join("");
+  $("#threshold").value = CFG.policy.threshold; $("#thv").textContent = CFG.policy.threshold;
+  $("#threshold").oninput = (e) => ($("#thv").textContent = e.target.value);
+  $("#scenario").onchange = (e) => loadScenario(e.target.value);
+  $("#run").onclick = run;
+  document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") run(); });
+  const fromUrl = new URLSearchParams(location.search).get("s");
+  loadScenario(fromUrl && SCENARIOS.some((s) => s.id === fromUrl) ? fromUrl : SCENARIOS[0].id);
+  $("#scenario").value = current.id;
+  if (new URLSearchParams(location.search).has("replay")) $("#replay").checked = true;
+  if (new URLSearchParams(location.search).has("autorun")) run();
+})();
+</script>
+</body>
+</html>

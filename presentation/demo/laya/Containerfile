@@ -1,0 +1,13 @@
+# Local Laya decision server (CPU only)
+FROM python:3.12-slim
+
+ENV PIP_NO_CACHE_DIR=1 \
+    PYTHONUNBUFFERED=1 \
+    HF_HOME=/models
+
+# CPU-only PyTorch first, so laya[serve] doesn't pull the large CUDA wheels
+RUN pip install --index-url https://download.pytorch.org/whl/cpu torch \
+ && pip install "laya[serve]"
+
+EXPOSE 8000
+ENTRYPOINT ["laya-serve"]

@@ -1,0 +1,218 @@
+{
+  "scenario_id": "01-ticket",
+  "state": "I was charged twice. Please refund the extra charge today.",
+  "questions": {
+    "team": {
+      "type": "choice",
+      "instructions": "Which team should handle this ticket?",
+      "criteria": {
+        "billing": "Payments, invoices and refunds",
+        "technical": "Bugs and outages",
+        "sales": "Questions before buying"
+      }
+    },
+    "urgency": {
+      "type": "score",
+      "instructions": "How urgent is this ticket?",
+      "criteria": [
+        "routine",
+        "today",
+        "now"
+      ]
+    },
+    "refund": {
+      "type": "noul",
+      "instructions": "Does the customer ask for a refund?"
+    }
+  },
+  "results": [
+    {
+      "name": "pplx",
+      "label": "pplx-decider v1.3",
+      "where": "Munito · EU cloud",
+      "model": "perplexity-ai/pplx-decider-v1.3",
+      "ok": true,
+      "ms": 317,
+      "usage": {
+        "input": 149,
+        "output": 0
+      },
+      "cost_usd": 2.98e-06,
+      "answers": {
+        "team": {
+          "type": "choice",
+          "answer": "billing",
+          "probabilities": {
+            "billing": 0.9978343850480268,
+            "technical": 0.0016230266009096335,
+            "sales": 0.0005425883510635809
+          },
+          "confidence": 0.9967515775720401,
+          "gate_confidence": 0.9967515775720401
+        },
+        "urgency": {
+          "type": "score",
+          "answer": "today",
+          "score": 1.0878368635107722,
+          "probabilities": {
+            "routine": 0.0200767916846391,
+            "today": 0.8720095531199494,
+            "now": 0.10791365519541142
+          },
+          "confidence": 0.8080143296799243,
+          "gate_confidence": 0.8080143296799243
+        },
+        "refund": {
+          "type": "noul",
+          "answer": "yes",
+          "probabilities": {
+            "yes": 0.9983760931679738,
+            "no": 0.0016239068320261785
+          },
+          "gate_confidence": 0.9983760931679738
+        }
+      }
+    },
+    {
+      "name": "laya",
+      "label": "Laya multilingual",
+      "where": "This laptop · CPU",
+      "model": "multilingual",
+      "ok": true,
+      "ms": 310,
+      "usage": {
+        "input": 135,
+        "output": 0
+      },
+      "cost_usd": 0.0,
+      "answers": {
+        "team": {
+          "type": "choice",
+          "answer": "billing",
+          "probabilities": {
+            "billing": 0.9985,
+            "technical": 0.0009,
+            "sales": 0.0006
+          },
+          "confidence": 0.9887,
+          "gate_confidence": 0.9887
+        },
+        "urgency": {
+          "type": "score",
+          "answer": "now",
+          "score": 1.8151,
+          "probabilities": {
+            "routine": 0.0177,
+            "today": 0.1495,
+            "now": 0.8328
+          },
+          "confidence": 0.5377,
+          "gate_confidence": 0.5377
+        },
+        "refund": {
+          "type": "noul",
+          "answer": "yes",
+          "probabilities": {
+            "yes": 0.984,
+            "no": 0.016000000000000014
+          },
+          "gate_confidence": 0.984
+        }
+      }
+    },
+    {
+      "name": "llm",
+      "label": "LLM (JSON prompt)",
+      "where": "Munito · EU cloud",
+      "ok": true,
+      "model": "qwen/qwen3.8-27b",
+      "ms": 1320,
+      "raw": "{\n  \"team\": \"billing\",\n  \"urgency\": \"today\",\n  \"refund\": true\n}",
+      "parsed": {
+        "team": "billing",
+        "urgency": "today",
+        "refund": true
+      },
+      "usage": {
+        "input": 180,
+        "output": 104,
+        "reasoning": 76
+      },
+      "cost_usd": 0.0003168,
+      "fallbacks": [],
+      "answers": {
+        "team": {
+          "type": "choice",
+          "answer": "billing",
+          "probabilities": null,
+          "gate_confidence": null
+        },
+        "urgency": {
+          "type": "score",
+          "answer": "today",
+          "probabilities": null,
+          "gate_confidence": null
+        },
+        "refund": {
+          "type": "noul",
+          "answer": "yes",
+          "probabilities": null,
+          "gate_confidence": null
+        }
+      },
+      "parse_ok": true
+    }
+  ],
+  "gate": {
+    "primary": "pplx",
+    "threshold": 0.9,
+    "decisions": {
+      "team": {
+        "action": "act",
+        "confidence": 0.9967515775720401,
+        "answer": "billing"
+      },
+      "urgency": {
+        "action": "escalate",
+        "confidence": 0.8080143296799243,
+        "answer": "today"
+      },
+      "refund": {
+        "action": "act",
+        "confidence": 0.9983760931679738,
+        "answer": "yes"
+      }
+    }
+  },
+  "escalation": {
+    "questions": [
+      "urgency"
+    ],
+    "ok": true,
+    "model": "qwen/qwen3.8-27b",
+    "ms": 1692,
+    "raw": "{\"urgency\": {\"answer\": \"today\", \"reasoning\": \"The customer explicitly requests a refund today for a duplicate charge, indicating same-day urgency.\"}}",
+    "parsed": {
+      "urgency": {
+        "answer": "today",
+        "reasoning": "The customer explicitly requests a refund today for a duplicate charge, indicating same-day urgency."
+      }
+    },
+    "usage": {
+      "input": 156,
+      "output": 107,
+      "reasoning": 72
+    },
+    "cost_usd": 0.00032010000000000003,
+    "fallbacks": [],
+    "answers": {
+      "urgency": {
+        "answer": "today",
+        "reasoning": "The customer explicitly requests a refund today for a duplicate charge, indicating same-day urgency."
+      }
+    }
+  },
+  "wall_ms": 1322,
+  "recorded_at": "2026-12-05 12:44:22",
+  "replayed": false
+}

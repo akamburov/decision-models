@@ -1,0 +1,33 @@
+/* One accent colour (teal), shared with the demo page */
+:root {
+  --accent: #0d9488;
+  --accent-soft: #ccfbf1;
+  --accent-ink: #115e59;
+}
+
+.slidev-layout h1 { font-weight: 500; }
+.slidev-layout a { color: var(--accent); border-color: var(--accent); }
+.accent { color: var(--accent); }
+.big { font-size: 3.4rem; line-height: 1.05; font-weight: 600; color: var(--accent); }
+.muted { opacity: 0.6; }
+
+/* "the catch" and key-point boxes */
+.callout { margin-top: 1.5rem; padding: 0.9rem 1.2rem; border-left: 4px solid var(--accent); background: #f0fdfa; border-radius: 0 8px 8px 0; }
+.callout.warn { border-color: #b45309; background: #fffbeb; }
+
+/* tables: lighter, accent on the header rule */
+.slidev-layout table { font-size: 0.95em; }
+.slidev-layout thead th { border-bottom: 2px solid var(--accent) !important; }
+
+
+/* small cards in grids */
+.cardx { border: 1px solid #e5e7eb; border-radius: 10px; padding: 0.8rem 1rem; }
+.cardx h3 { margin: 0 0 0.3rem; font-size: 1.05rem; font-weight: 600; color: var(--accent-ink); }
+.cardx p { margin: 0; font-size: 0.85rem; opacity: 0.8; }
+
+/* simple flow boxes (used instead of Mermaid where layout must be tight) */
+.flow { display: flex; align-items: center; gap: 0.5rem; flex-wrap: nowrap; }
+.flow .box { border: 1.5px solid #9ca3af; border-radius: 8px; padding: 0.35rem 0.7rem; font-size: 0.85rem; background: #f9fafb; white-space: nowrap; }
+.flow .box.hl { border-color: var(--accent); background: var(--accent-soft); }
+.flow .arr { opacity: 0.5; }
+.stack { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; }

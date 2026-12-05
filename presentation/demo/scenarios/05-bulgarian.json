@@ -1,0 +1,26 @@
+{
+  "id": "05-bulgarian",
+  "title": "5 · Bulgarian ticket",
+  "lang": "bg",
+  "state": "Приложението не се отваря от сутринта и целият ни екип не може да работи. Моля, помогнете спешно!",
+  "questions": {
+    "team": {
+      "type": "choice",
+      "instructions": "Which team should handle this ticket?",
+      "criteria": {
+        "billing": "Payments, invoices and refunds",
+        "technical": "Bugs and outages",
+        "sales": "Questions before buying"
+      }
+    },
+    "urgency": {
+      "type": "score",
+      "instructions": "How urgent is this ticket?",
+      "criteria": ["routine", "today", "now"]
+    },
+    "refund": {
+      "type": "noul",
+      "instructions": "Does the customer ask for a refund?"
+    }
+  }
+}

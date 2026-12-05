@@ -1,0 +1,222 @@
+{
+  "started": "2026-11-09T21:20:55",
+  "runs": 20,
+  "data": {
+    "pplx/en": {
+      "warmup_ms": 246,
+      "median_ms": 223,
+      "p95_ms": 252,
+      "min_ms": 202,
+      "answers": {
+        "team": "billing p=0.99 conf=0.99",
+        "urgency": "1.07 conf=0.85",
+        "refund": "1.00"
+      },
+      "routing": null,
+      "usage": {
+        "input_tokens": 170,
+        "output_tokens": 0
+      },
+      "raw": {
+        "model": "perplexity-ai/pplx-decider-v1.2",
+        "answers": {
+          "team": {
+            "type": "choice",
+            "choice": "billing",
+            "probabilities": {
+              "billing": 0.9945192940194978,
+              "technical": 0.004581044347875415,
+              "sales": 0.0008996616326268202
+            },
+            "confidence": 0.9917789410292466
+          },
+          "urgency": {
+            "type": "score",
+            "score": 1.0742005975948796,
+            "legend": {
+              "0": "routine",
+              "1": "today",
+              "2": "now"
+            },
+            "probabilities": {
+              "0": 0.011757527773690643,
+              "1": 0.9022843468577391,
+              "2": 0.08595812536857034
+            },
+            "confidence": 0.8534265202866085
+          },
+          "refund": {
+            "type": "noul",
+            "noul": 0.9989414028389582
+          }
+        },
+        "usage": {
+          "input_tokens": 170,
+          "output_tokens": 0
+        }
+      }
+    },
+    "pplx/bg": {
+      "warmup_ms": 203,
+      "median_ms": 210,
+      "p95_ms": 239,
+      "min_ms": 197,
+      "answers": {
+        "team": "billing p=0.99 conf=0.99",
+        "urgency": "1.22 conf=0.65",
+        "refund": "1.00"
+      },
+      "routing": null,
+      "usage": {
+        "input_tokens": 182,
+        "output_tokens": 0
+      },
+      "raw": {
+        "model": "perplexity-ai/pplx-decider-v1.2",
+        "answers": {
+          "team": {
+            "type": "choice",
+            "choice": "billing",
+            "probabilities": {
+              "billing": 0.9922039818433297,
+              "technical": 0.005476398837756282,
+              "sales": 0.002319619318913999
+            },
+            "confidence": 0.9883059727649945
+          },
+          "urgency": {
+            "type": "score",
+            "score": 1.2228234797492608,
+            "legend": {
+              "0": "routine",
+              "1": "today",
+              "2": "now"
+            },
+            "probabilities": {
+              "0": 0.004057137424072877,
+              "1": 0.7690622454025935,
+              "2": 0.22688061717333363
+            },
+            "confidence": 0.6535933681038902
+          },
+          "refund": {
+            "type": "noul",
+            "noul": 0.9979628510393733
+          }
+        },
+        "usage": {
+          "input_tokens": 182,
+          "output_tokens": 0
+        }
+      }
+    },
+    "cygnet/en": {
+      "warmup_ms": 361,
+      "median_ms": 345,
+      "p95_ms": 394,
+      "min_ms": 306,
+      "answers": {
+        "team": "billing p=0.99 conf=0.99",
+        "urgency": "1.72 conf=0.57",
+        "refund": "0.99"
+      },
+      "routing": null,
+      "usage": {
+        "input_tokens": 385,
+        "output_tokens": 3
+      },
+      "raw": {
+        "model": "blockbrain/cygnet",
+        "answers": {
+          "team": {
+            "type": "choice",
+            "choice": "billing",
+            "probabilities": {
+              "billing": 0.9918606444214002,
+              "technical": 0.005072568639062765,
+              "sales": 0.0030667869395368907
+            },
+            "confidence": 0.9877909666321003
+          },
+          "urgency": {
+            "type": "score",
+            "score": 1.715081905509785,
+            "legend": {
+              "0": "routine",
+              "1": "today",
+              "2": "now"
+            },
+            "probabilities": {
+              "0": 0.024205229966492128,
+              "1": 0.23650763455723062,
+              "2": 0.7392871354762772
+            },
+            "confidence": 0.5726228582646777
+          },
+          "refund": {
+            "type": "noul",
+            "noul": 0.9907908762855381
+          }
+        },
+        "usage": {
+          "input_tokens": 385,
+          "output_tokens": 3
+        }
+      }
+    },
+    "cygnet/bg": {
+      "warmup_ms": 354,
+      "median_ms": 384,
+      "p95_ms": 475,
+      "min_ms": 316,
+      "answers": {
+        "team": "billing p=0.99 conf=0.99",
+        "urgency": "1.31 conf=0.46",
+        "refund": "0.99"
+      },
+      "routing": null,
+      "usage": {
+        "input_tokens": 421,
+        "output_tokens": 3
+      },
+      "raw": {
+        "model": "blockbrain/cygnet",
+        "answers": {
+          "team": {
+            "type": "choice",
+            "choice": "billing",
+            "probabilities": {
+              "billing": 0.9908269967019945,
+              "technical": 0.005632217181436783,
+              "sales": 0.0035407861165686837
+            },
+            "confidence": 0.9862404950529917
+          },
+          "urgency": {
+            "type": "score",
+            "score": 1.3051961531940144,
+            "legend": {
+              "0": "routine",
+              "1": "today",
+              "2": "now"
+            },
+            "probabilities": {
+              "0": 0.026222498087489412,
+              "1": 0.642358850631007,
+              "2": 0.33141865128150366
+            },
+            "confidence": 0.4635382759465104
+          },
+          "refund": {
+            "type": "noul",
+            "noul": 0.9886476327868041
+          }
+        },
+        "usage": {
+          "input_tokens": 421,
+          "output_tokens": 3
+        }
+      }
+    }
+  }
+}
