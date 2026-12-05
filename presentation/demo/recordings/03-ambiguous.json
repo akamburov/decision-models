@@ -33,7 +33,7 @@
       "where": "Munito · EU cloud",
       "model": "perplexity-ai/pplx-decider-v1.3",
       "ok": true,
-      "ms": 275,
+      "ms": 301,
       "usage": {
         "input": 173,
         "output": 0
@@ -81,7 +81,7 @@
       "where": "This laptop · CPU",
       "model": "multilingual",
       "ok": true,
-      "ms": 303,
+      "ms": 268,
       "usage": {
         "input": 179,
         "output": 0
@@ -129,7 +129,7 @@
       "where": "Munito · EU cloud",
       "ok": true,
       "model": "qwen/qwen3.8-27b",
-      "ms": 5277,
+      "ms": 3229,
       "raw": "{\n  \"team\": \"billing\",\n  \"urgency\": \"routine\",\n  \"refund\": false\n}",
       "parsed": {
         "team": "billing",
@@ -138,10 +138,10 @@
       },
       "usage": {
         "input": 205,
-        "output": 456,
-        "reasoning": 428
+        "output": 292,
+        "reasoning": 264
       },
-      "cost_usd": 0.0012722,
+      "cost_usd": 0.0008294000000000001,
       "fallbacks": [],
       "answers": {
         "team": {
@@ -193,7 +193,7 @@
     ],
     "ok": true,
     "model": "qwen/qwen3.8-27b",
-    "ms": 3654,
+    "ms": 3677,
     "raw": "{\n  \"team\": {\n    \"answer\": \"billing\",\n    \"reasoning\": \"The customer is reporting an invoice discrepancy about seat count and potential overcharge, which falls under payments, invoices, and refunds. The renewal timing is relevant, but the primary issue is billing accuracy.\"\n  }\n}",
     "parsed": {
       "team": {
@@ -215,7 +215,7 @@
       }
     }
   },
-  "wall_ms": 5278,
-  "recorded_at": "2026-12-05 12:29:52",
+  "wall_ms": 3230,
+  "recorded_at": "2026-12-05 19:52:30",
   "replayed": false
 }

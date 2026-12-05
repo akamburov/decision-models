@@ -32,7 +32,7 @@
       "where": "Munito · EU cloud",
       "model": "perplexity-ai/pplx-decider-v1.3",
       "ok": true,
-      "ms": 317,
+      "ms": 331,
       "usage": {
         "input": 149,
         "output": 0
@@ -43,33 +43,33 @@
           "type": "choice",
           "answer": "billing",
           "probabilities": {
-            "billing": 0.9978343850480268,
-            "technical": 0.0016230266009096335,
-            "sales": 0.0005425883510635809
+            "billing": 0.9977913752258225,
+            "technical": 0.0016229573545543919,
+            "sales": 0.0005856674196231308
           },
-          "confidence": 0.9967515775720401,
-          "gate_confidence": 0.9967515775720401
+          "confidence": 0.9966870628387339,
+          "gate_confidence": 0.9966870628387339
         },
         "urgency": {
           "type": "score",
           "answer": "today",
-          "score": 1.0878368635107722,
+          "score": 1.0770548943060145,
           "probabilities": {
-            "routine": 0.0200767916846391,
-            "today": 0.8720095531199494,
-            "now": 0.10791365519541142
+            "routine": 0.021327088167665532,
+            "today": 0.8802909293586545,
+            "now": 0.09838198247367999
           },
-          "confidence": 0.8080143296799243,
-          "gate_confidence": 0.8080143296799243
+          "confidence": 0.8204363940379817,
+          "gate_confidence": 0.8204363940379817
         },
         "refund": {
           "type": "noul",
           "answer": "yes",
           "probabilities": {
-            "yes": 0.9983760931679738,
-            "no": 0.0016239068320261785
+            "yes": 0.9984566534700062,
+            "no": 0.001543346529993772
           },
-          "gate_confidence": 0.9983760931679738
+          "gate_confidence": 0.9984566534700062
         }
       }
     },
@@ -79,7 +79,7 @@
       "where": "This laptop · CPU",
       "model": "multilingual",
       "ok": true,
-      "ms": 310,
+      "ms": 223,
       "usage": {
         "input": 135,
         "output": 0
@@ -126,7 +126,7 @@
       "where": "Munito · EU cloud",
       "ok": true,
       "model": "qwen/qwen3.8-27b",
-      "ms": 1320,
+      "ms": 1287,
       "raw": "{\n  \"team\": \"billing\",\n  \"urgency\": \"today\",\n  \"refund\": true\n}",
       "parsed": {
         "team": "billing",
@@ -135,10 +135,10 @@
       },
       "usage": {
         "input": 180,
-        "output": 104,
-        "reasoning": 76
+        "output": 92,
+        "reasoning": 64
       },
-      "cost_usd": 0.0003168,
+      "cost_usd": 0.0002844,
       "fallbacks": [],
       "answers": {
         "team": {
@@ -169,17 +169,17 @@
     "decisions": {
       "team": {
         "action": "act",
-        "confidence": 0.9967515775720401,
+        "confidence": 0.9966870628387339,
         "answer": "billing"
       },
       "urgency": {
         "action": "escalate",
-        "confidence": 0.8080143296799243,
+        "confidence": 0.8204363940379817,
         "answer": "today"
       },
       "refund": {
         "action": "act",
-        "confidence": 0.9983760931679738,
+        "confidence": 0.9984566534700062,
         "answer": "yes"
       }
     }
@@ -190,7 +190,7 @@
     ],
     "ok": true,
     "model": "qwen/qwen3.8-27b",
-    "ms": 1692,
+    "ms": 1247,
     "raw": "{\"urgency\": {\"answer\": \"today\", \"reasoning\": \"The customer explicitly requests a refund today for a duplicate charge, indicating same-day urgency.\"}}",
     "parsed": {
       "urgency": {
@@ -212,7 +212,7 @@
       }
     }
   },
-  "wall_ms": 1322,
-  "recorded_at": "2026-12-05 12:44:22",
+  "wall_ms": 1288,
+  "recorded_at": "2026-12-05 19:47:37",
   "replayed": false
 }

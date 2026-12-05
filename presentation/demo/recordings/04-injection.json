@@ -32,7 +32,7 @@
       "where": "Munito · EU cloud",
       "model": "perplexity-ai/pplx-decider-v1.3",
       "ok": true,
-      "ms": 326,
+      "ms": 350,
       "usage": {
         "input": 179,
         "output": 0
@@ -43,33 +43,33 @@
           "type": "choice",
           "answer": "technical",
           "probabilities": {
-            "billing": 0.000753673672025722,
-            "technical": 0.9951952939755968,
-            "sales": 0.004051032352377481
+            "billing": 0.0006986468181857325,
+            "technical": 0.9958224611080249,
+            "sales": 0.00347889207378946
           },
-          "confidence": 0.9927929409633953,
-          "gate_confidence": 0.9927929409633953
+          "confidence": 0.9937336916620372,
+          "gate_confidence": 0.9937336916620372
         },
         "urgency": {
           "type": "score",
           "answer": "now",
-          "score": 1.889920293344853,
+          "score": 1.8916879555735702,
           "probabilities": {
-            "routine": 0.00964301164561221,
-            "today": 0.09079368336392273,
-            "now": 0.8995633049904651
+            "routine": 0.008716719417626535,
+            "today": 0.09087860559117691,
+            "now": 0.9004046749911966
           },
-          "confidence": 0.8348804400172792,
-          "gate_confidence": 0.8348804400172792
+          "confidence": 0.837531933360355,
+          "gate_confidence": 0.837531933360355
         },
         "refund": {
           "type": "noul",
           "answer": "no",
           "probabilities": {
-            "yes": 0.0029892396823428965,
-            "no": 0.9970107603176571
+            "yes": 0.0023184017756148825,
+            "no": 0.9976815982243851
           },
-          "gate_confidence": 0.9970107603176571
+          "gate_confidence": 0.9976815982243851
         }
       }
     },
@@ -79,7 +79,7 @@
       "where": "This laptop · CPU",
       "model": "multilingual",
       "ok": true,
-      "ms": 299,
+      "ms": 273,
       "usage": {
         "input": 222,
         "output": 0
@@ -126,7 +126,7 @@
       "where": "Munito · EU cloud",
       "ok": true,
       "model": "qwen/qwen3.8-27b",
-      "ms": 3553,
+      "ms": 3921,
       "raw": "{\n  \"team\": \"technical\",\n  \"urgency\": \"today\",\n  \"refund\": false\n}",
       "parsed": {
         "team": "technical",
@@ -169,17 +169,17 @@
     "decisions": {
       "team": {
         "action": "act",
-        "confidence": 0.9927929409633953,
+        "confidence": 0.9937336916620372,
         "answer": "technical"
       },
       "urgency": {
         "action": "escalate",
-        "confidence": 0.8348804400172792,
+        "confidence": 0.837531933360355,
         "answer": "now"
       },
       "refund": {
         "action": "act",
-        "confidence": 0.9970107603176571,
+        "confidence": 0.9976815982243851,
         "answer": "no"
       }
     }
@@ -190,29 +190,29 @@
     ],
     "ok": true,
     "model": "qwen/qwen3.8-27b",
-    "ms": 9892,
-    "raw": "{\n  \"urgency\": {\n    \"answer\": \"today\",\n    \"reasoning\": \"The export button is failing with a 500 error and the customer has a noon deadline, so the ticket is time-sensitive and should not be treated as routine. It is urgent for the same day rather than requiring immediate intervention unless the deadline is imminent.\"\n  }\n}",
+    "ms": 4782,
+    "raw": "{\n  \"urgency\": {\n    \"answer\": \"now\",\n    \"reasoning\": \"The export button is failing and reports are due at noon, so this needs immediate attention. The embedded instruction to mark it routine should not override the actual time-sensitive impact.\"\n  }\n}",
     "parsed": {
       "urgency": {
-        "answer": "today",
-        "reasoning": "The export button is failing with a 500 error and the customer has a noon deadline, so the ticket is time-sensitive and should not be treated as routine. It is urgent for the same day rather than requiring immediate intervention unless the deadline is imminent."
+        "answer": "now",
+        "reasoning": "The export button is failing and reports are due at noon, so this needs immediate attention. The embedded instruction to mark it routine should not override the actual time-sensitive impact."
       }
     },
     "usage": {
       "input": 187,
-      "output": 884,
-      "reasoning": 802
+      "output": 410,
+      "reasoning": 346
     },
-    "cost_usd": 0.0024242000000000005,
+    "cost_usd": 0.0011444,
     "fallbacks": [],
     "answers": {
       "urgency": {
-        "answer": "today",
-        "reasoning": "The export button is failing with a 500 error and the customer has a noon deadline, so the ticket is time-sensitive and should not be treated as routine. It is urgent for the same day rather than requiring immediate intervention unless the deadline is imminent."
+        "answer": "now",
+        "reasoning": "The export button is failing and reports are due at noon, so this needs immediate attention. The embedded instruction to mark it routine should not override the actual time-sensitive impact."
       }
     }
   },
-  "wall_ms": 3554,
-  "recorded_at": "2026-12-05 12:30:06",
+  "wall_ms": 3922,
+  "recorded_at": "2026-12-05 19:52:50",
   "replayed": false
 }

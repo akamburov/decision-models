@@ -7,6 +7,8 @@ colorSchema: light
 highlighter: shiki
 transition: fade
 mdc: true
+duration: 60min
+timer: countdown
 layout: cover
 class: text-left
 ---
