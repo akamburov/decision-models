@@ -120,9 +120,12 @@ function bars(probs, top) {
 
 function gateBadge(a, threshold) {
   if (a.gate_confidence == null) return "";
-  return a.gate_confidence >= threshold
-    ? `<span class="badge act">✓ act · ${pct(a.gate_confidence)}</span>`
-    : `<span class="badge esc">↗ escalate · ${pct(a.gate_confidence)}</span>`;
+  const act = a.gate_confidence >= threshold;
+  const what = a.type === "noul"
+    ? "Gate confidence = the larger of P(yes) and P(no)."
+    : "Gate confidence = the model's overall confidence for this answer, not the top probability. It drops when probability is spread across several options.";
+  const tip = `${what} ${act ? "At or above" : "Below"} the threshold ${threshold}, so ${act ? "act in code" : "escalate"}.`;
+  return `<span class="badge ${act ? "act" : "esc"}" title="${tip}">${act ? "✓ act" : "↗ escalate"} · conf ${pct(a.gate_confidence)}</span>`;
 }
 
 function card(r, data) {

@@ -32,7 +32,7 @@
       "where": "Munito · EU cloud",
       "model": "perplexity-ai/pplx-decider-v1.3",
       "ok": true,
-      "ms": 331,
+      "ms": 261,
       "usage": {
         "input": 149,
         "output": 0
@@ -79,7 +79,7 @@
       "where": "This laptop · CPU",
       "model": "multilingual",
       "ok": true,
-      "ms": 223,
+      "ms": 207,
       "usage": {
         "input": 135,
         "output": 0
@@ -126,7 +126,7 @@
       "where": "Munito · EU cloud",
       "ok": true,
       "model": "qwen/qwen3.8-27b",
-      "ms": 1287,
+      "ms": 1073,
       "raw": "{\n  \"team\": \"billing\",\n  \"urgency\": \"today\",\n  \"refund\": true\n}",
       "parsed": {
         "team": "billing",
@@ -190,8 +190,8 @@
     ],
     "ok": true,
     "model": "qwen/qwen3.8-27b",
-    "ms": 1247,
-    "raw": "{\"urgency\": {\"answer\": \"today\", \"reasoning\": \"The customer explicitly requests a refund today for a duplicate charge, indicating same-day urgency.\"}}",
+    "ms": 1920,
+    "raw": "{\n  \"urgency\": {\n    \"answer\": \"today\",\n    \"reasoning\": \"The customer explicitly requests a refund today for a duplicate charge, indicating same-day urgency.\"\n  }\n}",
     "parsed": {
       "urgency": {
         "answer": "today",
@@ -200,10 +200,10 @@
     },
     "usage": {
       "input": 156,
-      "output": 107,
-      "reasoning": 72
+      "output": 150,
+      "reasoning": 103
     },
-    "cost_usd": 0.00032010000000000003,
+    "cost_usd": 0.0004362,
     "fallbacks": [],
     "answers": {
       "urgency": {
@@ -212,7 +212,7 @@
       }
     }
   },
-  "wall_ms": 1288,
-  "recorded_at": "2026-12-05 19:47:37",
+  "wall_ms": 1075,
+  "recorded_at": "2026-12-06 20:09:58",
   "replayed": false
 }

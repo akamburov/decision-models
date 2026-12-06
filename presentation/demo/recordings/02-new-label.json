@@ -33,7 +33,7 @@
       "where": "Munito · EU cloud",
       "model": "perplexity-ai/pplx-decider-v1.3",
       "ok": true,
-      "ms": 311,
+      "ms": 308,
       "usage": {
         "input": 167,
         "output": 0
@@ -44,34 +44,34 @@
           "type": "choice",
           "answer": "subscriptions",
           "probabilities": {
-            "billing": 0.07583542647522834,
-            "technical": 0.002370509003194327,
-            "sales": 0.0005407423355643507,
-            "subscriptions": 0.921253322186013
+            "billing": 0.07947938960972856,
+            "technical": 0.0023609732956364087,
+            "sales": 0.0006117472131050202,
+            "subscriptions": 0.91754788988153
           },
-          "confidence": 0.8950044295813506,
-          "gate_confidence": 0.8950044295813506
+          "confidence": 0.8900638531753734,
+          "gate_confidence": 0.8900638531753734
         },
         "urgency": {
           "type": "score",
           "answer": "today",
-          "score": 0.9492248986205124,
+          "score": 0.960787406593092,
           "probabilities": {
-            "routine": 0.12716663900142017,
-            "today": 0.7964418233766473,
-            "now": 0.07639153762193257
+            "routine": 0.13068910429958644,
+            "today": 0.7778343848077351,
+            "now": 0.09147651089267846
           },
-          "confidence": 0.6946627350649709,
-          "gate_confidence": 0.6946627350649709
+          "confidence": 0.6667515772116026,
+          "gate_confidence": 0.6667515772116026
         },
         "refund": {
           "type": "noul",
           "answer": "yes",
           "probabilities": {
-            "yes": 0.8064263102519672,
-            "no": 0.1935736897480328
+            "yes": 0.8291820883750916,
+            "no": 0.17081791162490845
           },
-          "gate_confidence": 0.8064263102519672
+          "gate_confidence": 0.8291820883750916
         }
       }
     },
@@ -81,7 +81,7 @@
       "where": "This laptop · CPU",
       "model": "multilingual",
       "ok": true,
-      "ms": 281,
+      "ms": 253,
       "usage": {
         "input": 161,
         "output": 0
@@ -129,7 +129,7 @@
       "where": "Munito · EU cloud",
       "ok": true,
       "model": "qwen/qwen3.8-27b",
-      "ms": 4160,
+      "ms": 13307,
       "raw": "{\n  \"team\": \"subscriptions\",\n  \"urgency\": \"today\",\n  \"refund\": true\n}",
       "parsed": {
         "team": "subscriptions",
@@ -138,10 +138,10 @@
       },
       "usage": {
         "input": 198,
-        "output": 360,
-        "reasoning": 332
+        "output": 1038,
+        "reasoning": 1010
       },
-      "cost_usd": 0.0010116,
+      "cost_usd": 0.0028422000000000005,
       "fallbacks": [],
       "answers": {
         "team": {
@@ -172,17 +172,17 @@
     "decisions": {
       "team": {
         "action": "escalate",
-        "confidence": 0.8950044295813506,
+        "confidence": 0.8900638531753734,
         "answer": "subscriptions"
       },
       "urgency": {
         "action": "escalate",
-        "confidence": 0.6946627350649709,
+        "confidence": 0.6667515772116026,
         "answer": "today"
       },
       "refund": {
         "action": "escalate",
-        "confidence": 0.8064263102519672,
+        "confidence": 0.8291820883750916,
         "answer": "yes"
       }
     }
@@ -195,16 +195,16 @@
     ],
     "ok": true,
     "model": "qwen/qwen3.8-27b",
-    "ms": 5988,
-    "raw": "{\n  \"team\": {\n    \"answer\": \"subscriptions\",\n    \"reasoning\": \"The issue is about a plan renewal after a cancellation, which falls under plans, renewals, and cancellations.\"\n  },\n  \"urgency\": {\n    \"answer\": \"today\",\n    \"reasoning\": \"The renewal happened recently and the customer wants it reversed, so it should be handled promptly but is not an emergency.\"\n  },\n  \"refund\": {\n    \"answer\": true,\n    \"reasoning\": \"Asking to undo a renewal that already occurred implies reversing the associated charge, which is effectively a refund request.\"\n  }\n}",
+    "ms": 15717,
+    "raw": "{\n  \"team\": {\n    \"answer\": \"subscriptions\",\n    \"reasoning\": \"The issue is about a plan renewal occurring after a cancellation, which falls under plans, renewals, and cancellations.\"\n  },\n  \"urgency\": {\n    \"answer\": \"today\",\n    \"reasoning\": \"The renewal already happened and the customer wants it corrected, so it is time-sensitive but not an emergency outage.\"\n  },\n  \"refund\": {\n    \"answer\": true,\n    \"reasoning\": \"Asking to undo a renewal that already occurred implies reversing the associated charge, which is effectively a refund request.\"\n  }\n}",
     "parsed": {
       "team": {
         "answer": "subscriptions",
-        "reasoning": "The issue is about a plan renewal after a cancellation, which falls under plans, renewals, and cancellations."
+        "reasoning": "The issue is about a plan renewal occurring after a cancellation, which falls under plans, renewals, and cancellations."
       },
       "urgency": {
         "answer": "today",
-        "reasoning": "The renewal happened recently and the customer wants it reversed, so it should be handled promptly but is not an emergency."
+        "reasoning": "The renewal already happened and the customer wants it corrected, so it is time-sensitive but not an emergency outage."
       },
       "refund": {
         "answer": true,
@@ -213,19 +213,19 @@
     },
     "usage": {
       "input": 234,
-      "output": 537,
-      "reasoning": 392
+      "output": 1348,
+      "reasoning": 1203
     },
-    "cost_usd": 0.0014967000000000001,
+    "cost_usd": 0.0036864000000000007,
     "fallbacks": [],
     "answers": {
       "team": {
         "answer": "subscriptions",
-        "reasoning": "The issue is about a plan renewal after a cancellation, which falls under plans, renewals, and cancellations."
+        "reasoning": "The issue is about a plan renewal occurring after a cancellation, which falls under plans, renewals, and cancellations."
       },
       "urgency": {
         "answer": "today",
-        "reasoning": "The renewal happened recently and the customer wants it reversed, so it should be handled promptly but is not an emergency."
+        "reasoning": "The renewal already happened and the customer wants it corrected, so it is time-sensitive but not an emergency outage."
       },
       "refund": {
         "answer": true,
@@ -233,7 +233,7 @@
       }
     }
   },
-  "wall_ms": 4161,
-  "recorded_at": "2026-12-05 19:49:54",
+  "wall_ms": 13309,
+  "recorded_at": "2026-12-06 20:10:30",
   "replayed": false
 }
