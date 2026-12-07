@@ -33,8 +33,8 @@
 | 1 | Hook | 2 | 1 | "I was charged twice, refund me." Three decisions: which team, how urgent, refund? |
 | 2 | Until recently → now | 6 | 3 | Until recently: code, a custom-trained model or an LLM, each with a catch. New: the decision model (text + options in, a probability per option out). Where it fits between code and LLMs. |
 | 3 | What a decision model is | 5 | 2 | `state` + `questions`; Choice / Score / Noul; the three answer types. |
-| 4 | Calibration: the promise | 6 | 3 | What 0.7 means, thresholds, escalation. **Catch:** 51.5% of Jev's answers at confidence 1.0. |
-| 5 | The landscape | 6 | 3 | 15 alternatives; every big provider now ships one (Google Gemini Decision 1, Microsoft Decision 1.1, OpenAI, AWS, Cloudflare, Perplexity); the API as a standard; the EU angle (run it yourself, Munito, Cloudflare). |
+| 4 | Calibration: the promise | 6 | 4 | What 0.7 means, thresholds, escalation. **Catch:** 51.5% of Jev's answers at confidence 1.0. How to check it on your own data (200 tickets, group by confidence, count). |
+| 5 | The landscape | 6 | 3 | Jev + 15 alternatives; Google Gemini Decision 1 and Microsoft Decision 1.1 join in November (18 models), so every big provider now ships one; the API as a standard; the EU angle (run it yourself, Munito, Cloudflare). |
 | 6 | Where it's used | 6 | 2 | Search and AI assistants (three hidden decisions), evaluation (jeval), coding agents (jevgrep, Panda Router), agent gates. |
 | 7 | **Live demo** | 14 | 1–2 | The same ticket through 2 decision models (EU cloud and laptop) plus an LLM baseline. |
 | 8 | Reality check | 7 | 3 | Similar accuracy, very different cost and latency; marketing vs. arithmetic; known limits. |
