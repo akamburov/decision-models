@@ -381,16 +381,16 @@ class: text-center
 <div class="muted">of Jev's answers carry confidence <b>1.0</b></div>
 
 <div class="big mt-8">≈ 0%</div>
-<div class="muted">of decisions Jev could automate at a <b>5% error</b> target</div>
+<div class="muted">of cases Jev can hand to code with <b>under 5 mistakes in 100</b></div>
 </div>
 <div v-click>
 
-| Model | Automatable at 5% error |
+| Model | Handled by code<br/><span class="text-sm opacity-70">with under 5 mistakes in 100</span> |
 |---|---|
 | Jev | almost none |
-| Clef | a little over half |
-| pplx-decider | a little over half |
-| GLiDE | a little over half |
+| Clef | just over half the cases |
+| <span class="whitespace-nowrap">pplx-decider</span> | just over half the cases |
+| GLiDE | just over half the cases |
 
 <div class="text-sm opacity-70 mt-3">OpenAI Decisions API (during its beta): 60% of answers at 1.0.</div>
 </div>
@@ -405,9 +405,9 @@ Calibration is the main selling point <b>and</b> the weakest point. Check it on 
 <!--
 Oliver Borchers тества Jev върху 400 нови научни статии. В над половината от отговорите Jev казва, че е сто процента сигурен.
 
-Резултатът е, че ако искаме най-много 5% грешки, Jev почти не може да автоматизира нищо. Просто не можем да различим сигурните отговори от несигурните.
+Резултатът е, че ако искаме кодът да греши по-малко от 5 пъти на 100, почти нищо не можем да оставим на Jev. Просто не можем да различим сигурните отговори от несигурните.
 
-[click] За сравнение, Clef, pplx-decider и GLiDE автоматизират малко над половината решения. Изводът е, че калибрацията е едновременно най-силното обещание и най-слабото място.
+[click] За сравнение, при Clef, pplx-decider и GLiDE малко над половината случаи може да оставим на кода със същото ограничение. Останалите отиват към LLM или човек. Изводът е, че калибрацията е едновременно най-силното обещание и най-слабото място.
 
 Затова трябва да проверите калибрацията върху свои данни, преди да ѝ се доверите.
 -->
@@ -535,33 +535,31 @@ Jev отвори нова категория, но само за няколко 
 -->
 
 ---
-layout: center
-class: text-center
----
-
-<div class="text-sm uppercase tracking-widest opacity-50 mb-4">October – November 2026</div>
-
-<Meme src="/memes/spiderman-triple.jpg" alt="Three Spider-Men pointing at each other, labelled Google, Microsoft and OpenAI" height="27rem" :captions="[
-  { text: 'Google<br/>Gemini Decision 1', x: 0, y: 86, w: 40, size: '1.1rem' },
-  { text: 'Microsoft<br/>Decision 1.1', x: 30, y: 0, w: 40, size: '1.1rem' },
-  { text: 'OpenAI<br/>Decisions API', x: 60, y: 86, w: 40, size: '1.1rem' },
-]" />
-
-<!--
-Само за около месец трите най-големи доставчика пуснаха практически един и същ продукт.
--->
-
----
 
 # Every big provider is now in the mix
 
-<div class="grid grid-cols-2 gap-6 mt-6">
-  <div class="cardx" style="border-color:#0d9488"><h3>Google · Gemini Decision 1</h3><p>Launched 11 Nov. Gemini API, AI Studio. Noul / Choice / Score, up to 1,000 questions per call. $0.10 per 1M input, output free. 150–250 ms.</p></div>
-  <div class="cardx" style="border-color:#0d9488"><h3>Microsoft · Decision 1.1</h3><p>GA 17 Nov. Foundry, OpenRouter, Vercel. Now takes images. 2× faster than 1.0, same price.</p></div>
+<div class="grid gap-8 mt-4 items-center" style="grid-template-columns: 3fr 2fr">
+<div>
+
+<div class="cardx" style="border-color:#0d9488"><h3>Google · Gemini Decision 1</h3><p>Launched 11 Nov. Gemini API, AI Studio. Noul / Choice / Score, up to 1,000 questions per call. $0.10 per 1M input, output free. 150–250 ms.</p></div>
+<div class="cardx mt-4" style="border-color:#0d9488"><h3>Microsoft · Decision 1.1</h3><p>GA 17 Nov. Foundry, OpenRouter, Vercel. Now takes images. 2× faster than 1.0, same price.</p></div>
+
+<div class="mt-4 opacity-80">
+They join <b>OpenAI</b>, <b>AWS</b>, <b>Cloudflare</b> and <b>Perplexity</b> from the landscape: <b>18 decision models</b> and counting.
 </div>
 
-<div class="text-center mt-4 opacity-80">
-They join <b>OpenAI</b>, <b>AWS</b>, <b>Cloudflare</b> and <b>Perplexity</b> from the landscape: <b>18 decision models</b> and counting.
+</div>
+<div class="text-center">
+
+<div class="text-xs uppercase tracking-widest opacity-50 mb-2">October – November 2026</div>
+
+<Meme src="/memes/spiderman-triple.jpg" alt="Three Spider-Men pointing at each other, labelled Google, Microsoft and OpenAI" height="15rem" :captions="[
+  { text: 'Google<br/>Gemini Decision 1', x: 0, y: 82, w: 50, size: '0.75rem' },
+  { text: 'Microsoft<br/>Decision 1.1', x: 30, y: 0, w: 40, size: '0.75rem' },
+  { text: 'OpenAI<br/>Decisions API', x: 60, y: 84, w: 40, size: '0.75rem' },
+]" />
+
+</div>
 </div>
 
 <div class="callout">
@@ -571,6 +569,8 @@ Decision models are no longer a niche: they're a <b>product line at every big pr
 <Source>Google, "Gemini Decisions API" (11 Nov 2026); Microsoft, "Microsoft-Decision-1.1 is generally available" (17 Nov 2026); vendor claims, not our measurements.</Source>
 
 <!--
+Само за около месец трите най-големи доставчика пуснаха практически един и същ продукт.
+
 През ноември категорията стана мейнстрийм. Какво имам предвид: 
 
 На 11 ноември Google пусна Gemini Decision 1. Той има същите три типа въпроси, с малко изключение, че вместо state полето се казва input.
