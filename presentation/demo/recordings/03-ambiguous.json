@@ -33,7 +33,7 @@
       "where": "Munito · EU cloud",
       "model": "perplexity-ai/pplx-decider-v1.3",
       "ok": true,
-      "ms": 314,
+      "ms": 284,
       "usage": {
         "input": 173,
         "output": 0
@@ -81,7 +81,7 @@
       "where": "This laptop · CPU",
       "model": "multilingual",
       "ok": true,
-      "ms": 281,
+      "ms": 255,
       "usage": {
         "input": 179,
         "output": 0
@@ -129,7 +129,7 @@
       "where": "Munito · EU cloud",
       "ok": true,
       "model": "qwen/qwen3.8-27b",
-      "ms": 6197,
+      "ms": 3880,
       "raw": "{\n  \"team\": \"billing\",\n  \"urgency\": \"routine\",\n  \"refund\": false\n}",
       "parsed": {
         "team": "billing",
@@ -138,10 +138,10 @@
       },
       "usage": {
         "input": 205,
-        "output": 559,
-        "reasoning": 531
+        "output": 319,
+        "reasoning": 291
       },
-      "cost_usd": 0.0015503000000000001,
+      "cost_usd": 0.0009023000000000001,
       "fallbacks": [],
       "answers": {
         "team": {
@@ -168,7 +168,7 @@
   ],
   "gate": {
     "primary": "pplx",
-    "threshold": 0.8,
+    "threshold": 0.9,
     "decisions": {
       "team": {
         "action": "escalate",
@@ -193,29 +193,29 @@
     ],
     "ok": true,
     "model": "qwen/qwen3.8-27b",
-    "ms": 3747,
-    "raw": "{\n  \"team\": {\n    \"answer\": \"billing\",\n    \"reasoning\": \"The customer is reporting an invoice discrepancy about seat count and potential overcharge, which falls under payments, invoices, and refunds. The renewal timing is relevant, but the primary issue is billing accuracy.\"\n  }\n}",
+    "ms": 3297,
+    "raw": "{\"team\": {\"answer\": \"billing\", \"reasoning\": \"The customer is reporting an invoice discrepancy about the number of seats charged, which falls under payments, invoices, and refunds. The renewal timing is relevant context, but the primary issue is the invoice itself.\"}}",
     "parsed": {
       "team": {
         "answer": "billing",
-        "reasoning": "The customer is reporting an invoice discrepancy about seat count and potential overcharge, which falls under payments, invoices, and refunds. The renewal timing is relevant, but the primary issue is billing accuracy."
+        "reasoning": "The customer is reporting an invoice discrepancy about the number of seats charged, which falls under payments, invoices, and refunds. The renewal timing is relevant context, but the primary issue is the invoice itself."
       }
     },
     "usage": {
       "input": 200,
-      "output": 329,
-      "reasoning": 261
+      "output": 315,
+      "reasoning": 258
     },
-    "cost_usd": 0.0009283000000000001,
+    "cost_usd": 0.0008905,
     "fallbacks": [],
     "answers": {
       "team": {
         "answer": "billing",
-        "reasoning": "The customer is reporting an invoice discrepancy about seat count and potential overcharge, which falls under payments, invoices, and refunds. The renewal timing is relevant, but the primary issue is billing accuracy."
+        "reasoning": "The customer is reporting an invoice discrepancy about the number of seats charged, which falls under payments, invoices, and refunds. The renewal timing is relevant context, but the primary issue is the invoice itself."
       }
     }
   },
-  "wall_ms": 6198,
-  "recorded_at": "2026-12-07 08:02:54",
+  "wall_ms": 3881,
+  "recorded_at": "2026-12-07 17:30:08",
   "replayed": false
 }
