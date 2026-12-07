@@ -32,7 +32,7 @@
       "where": "Munito · EU cloud",
       "model": "perplexity-ai/pplx-decider-v1.3",
       "ok": true,
-      "ms": 261,
+      "ms": 287,
       "usage": {
         "input": 149,
         "output": 0
@@ -79,7 +79,7 @@
       "where": "This laptop · CPU",
       "model": "multilingual",
       "ok": true,
-      "ms": 207,
+      "ms": 215,
       "usage": {
         "input": 135,
         "output": 0
@@ -126,7 +126,7 @@
       "where": "Munito · EU cloud",
       "ok": true,
       "model": "qwen/qwen3.8-27b",
-      "ms": 1073,
+      "ms": 1135,
       "raw": "{\n  \"team\": \"billing\",\n  \"urgency\": \"today\",\n  \"refund\": true\n}",
       "parsed": {
         "team": "billing",
@@ -135,10 +135,10 @@
       },
       "usage": {
         "input": 180,
-        "output": 92,
-        "reasoning": 64
+        "output": 100,
+        "reasoning": 72
       },
-      "cost_usd": 0.0002844,
+      "cost_usd": 0.000306,
       "fallbacks": [],
       "answers": {
         "team": {
@@ -190,29 +190,29 @@
     ],
     "ok": true,
     "model": "qwen/qwen3.8-27b",
-    "ms": 1920,
-    "raw": "{\n  \"urgency\": {\n    \"answer\": \"today\",\n    \"reasoning\": \"The customer explicitly requests a refund today for a duplicate charge, indicating same-day urgency.\"\n  }\n}",
+    "ms": 1450,
+    "raw": "{\"urgency\": {\"answer\": \"today\", \"reasoning\": \"The customer explicitly requests a refund today and reports a duplicate charge, which should be handled promptly but not necessarily immediately.\"}}",
     "parsed": {
       "urgency": {
         "answer": "today",
-        "reasoning": "The customer explicitly requests a refund today for a duplicate charge, indicating same-day urgency."
+        "reasoning": "The customer explicitly requests a refund today and reports a duplicate charge, which should be handled promptly but not necessarily immediately."
       }
     },
     "usage": {
       "input": 156,
-      "output": 150,
-      "reasoning": 103
+      "output": 141,
+      "reasoning": 100
     },
-    "cost_usd": 0.0004362,
+    "cost_usd": 0.00041190000000000004,
     "fallbacks": [],
     "answers": {
       "urgency": {
         "answer": "today",
-        "reasoning": "The customer explicitly requests a refund today for a duplicate charge, indicating same-day urgency."
+        "reasoning": "The customer explicitly requests a refund today and reports a duplicate charge, which should be handled promptly but not necessarily immediately."
       }
     }
   },
-  "wall_ms": 1075,
-  "recorded_at": "2026-12-06 20:09:58",
+  "wall_ms": 1136,
+  "recorded_at": "2026-12-07 14:00:08",
   "replayed": false
 }

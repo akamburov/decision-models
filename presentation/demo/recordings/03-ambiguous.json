@@ -33,7 +33,7 @@
       "where": "Munito · EU cloud",
       "model": "perplexity-ai/pplx-decider-v1.3",
       "ok": true,
-      "ms": 301,
+      "ms": 314,
       "usage": {
         "input": 173,
         "output": 0
@@ -81,7 +81,7 @@
       "where": "This laptop · CPU",
       "model": "multilingual",
       "ok": true,
-      "ms": 268,
+      "ms": 281,
       "usage": {
         "input": 179,
         "output": 0
@@ -129,7 +129,7 @@
       "where": "Munito · EU cloud",
       "ok": true,
       "model": "qwen/qwen3.8-27b",
-      "ms": 3229,
+      "ms": 6197,
       "raw": "{\n  \"team\": \"billing\",\n  \"urgency\": \"routine\",\n  \"refund\": false\n}",
       "parsed": {
         "team": "billing",
@@ -138,10 +138,10 @@
       },
       "usage": {
         "input": 205,
-        "output": 292,
-        "reasoning": 264
+        "output": 559,
+        "reasoning": 531
       },
-      "cost_usd": 0.0008294000000000001,
+      "cost_usd": 0.0015503000000000001,
       "fallbacks": [],
       "answers": {
         "team": {
@@ -168,7 +168,7 @@
   ],
   "gate": {
     "primary": "pplx",
-    "threshold": 0.9,
+    "threshold": 0.8,
     "decisions": {
       "team": {
         "action": "escalate",
@@ -193,7 +193,7 @@
     ],
     "ok": true,
     "model": "qwen/qwen3.8-27b",
-    "ms": 3677,
+    "ms": 3747,
     "raw": "{\n  \"team\": {\n    \"answer\": \"billing\",\n    \"reasoning\": \"The customer is reporting an invoice discrepancy about seat count and potential overcharge, which falls under payments, invoices, and refunds. The renewal timing is relevant, but the primary issue is billing accuracy.\"\n  }\n}",
     "parsed": {
       "team": {
@@ -203,10 +203,10 @@
     },
     "usage": {
       "input": 200,
-      "output": 348,
-      "reasoning": 280
+      "output": 329,
+      "reasoning": 261
     },
-    "cost_usd": 0.0009796,
+    "cost_usd": 0.0009283000000000001,
     "fallbacks": [],
     "answers": {
       "team": {
@@ -215,7 +215,7 @@
       }
     }
   },
-  "wall_ms": 3230,
-  "recorded_at": "2026-12-05 19:52:30",
+  "wall_ms": 6198,
+  "recorded_at": "2026-12-07 08:02:54",
   "replayed": false
 }

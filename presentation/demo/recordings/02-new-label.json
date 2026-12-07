@@ -33,7 +33,7 @@
       "where": "Munito · EU cloud",
       "model": "perplexity-ai/pplx-decider-v1.3",
       "ok": true,
-      "ms": 308,
+      "ms": 299,
       "usage": {
         "input": 167,
         "output": 0
@@ -81,7 +81,7 @@
       "where": "This laptop · CPU",
       "model": "multilingual",
       "ok": true,
-      "ms": 253,
+      "ms": 271,
       "usage": {
         "input": 161,
         "output": 0
@@ -129,7 +129,7 @@
       "where": "Munito · EU cloud",
       "ok": true,
       "model": "qwen/qwen3.8-27b",
-      "ms": 13307,
+      "ms": 12006,
       "raw": "{\n  \"team\": \"subscriptions\",\n  \"urgency\": \"today\",\n  \"refund\": true\n}",
       "parsed": {
         "team": "subscriptions",
@@ -138,10 +138,10 @@
       },
       "usage": {
         "input": 198,
-        "output": 1038,
-        "reasoning": 1010
+        "output": 1035,
+        "reasoning": 1007
       },
-      "cost_usd": 0.0028422000000000005,
+      "cost_usd": 0.0028341,
       "fallbacks": [],
       "answers": {
         "team": {
@@ -195,45 +195,45 @@
     ],
     "ok": true,
     "model": "qwen/qwen3.8-27b",
-    "ms": 15717,
-    "raw": "{\n  \"team\": {\n    \"answer\": \"subscriptions\",\n    \"reasoning\": \"The issue is about a plan renewal occurring after a cancellation, which falls under plans, renewals, and cancellations.\"\n  },\n  \"urgency\": {\n    \"answer\": \"today\",\n    \"reasoning\": \"The renewal already happened and the customer wants it corrected, so it is time-sensitive but not an emergency outage.\"\n  },\n  \"refund\": {\n    \"answer\": true,\n    \"reasoning\": \"Asking to undo a renewal that already occurred implies reversing the associated charge, which is effectively a refund request.\"\n  }\n}",
+    "ms": 7464,
+    "raw": "{\n  \"team\": {\n    \"answer\": \"subscriptions\",\n    \"reasoning\": \"The issue concerns a plan renewal after a cancellation, which falls under plans, renewals, and cancellations. It is not primarily a technical bug or pre-sales question.\"\n  },\n  \"urgency\": {\n    \"answer\": \"today\",\n    \"reasoning\": \"The renewal happened recently and the customer wants it corrected, so it should be handled promptly. It is not an emergency outage or immediate safety issue.\"\n  },\n  \"refund\": {\n    \"answer\": true,\n    \"reasoning\": \"Asking to undo a renewal implies reversing the associated charge, which is effectively a refund request. The customer is seeking correction of a payment made after cancellation.\"\n  }\n}",
     "parsed": {
       "team": {
         "answer": "subscriptions",
-        "reasoning": "The issue is about a plan renewal occurring after a cancellation, which falls under plans, renewals, and cancellations."
+        "reasoning": "The issue concerns a plan renewal after a cancellation, which falls under plans, renewals, and cancellations. It is not primarily a technical bug or pre-sales question."
       },
       "urgency": {
         "answer": "today",
-        "reasoning": "The renewal already happened and the customer wants it corrected, so it is time-sensitive but not an emergency outage."
+        "reasoning": "The renewal happened recently and the customer wants it corrected, so it should be handled promptly. It is not an emergency outage or immediate safety issue."
       },
       "refund": {
         "answer": true,
-        "reasoning": "Asking to undo a renewal that already occurred implies reversing the associated charge, which is effectively a refund request."
+        "reasoning": "Asking to undo a renewal implies reversing the associated charge, which is effectively a refund request. The customer is seeking correction of a payment made after cancellation."
       }
     },
     "usage": {
       "input": 234,
-      "output": 1348,
-      "reasoning": 1203
+      "output": 660,
+      "reasoning": 489
     },
-    "cost_usd": 0.0036864000000000007,
+    "cost_usd": 0.0018288000000000002,
     "fallbacks": [],
     "answers": {
       "team": {
         "answer": "subscriptions",
-        "reasoning": "The issue is about a plan renewal occurring after a cancellation, which falls under plans, renewals, and cancellations."
+        "reasoning": "The issue concerns a plan renewal after a cancellation, which falls under plans, renewals, and cancellations. It is not primarily a technical bug or pre-sales question."
       },
       "urgency": {
         "answer": "today",
-        "reasoning": "The renewal already happened and the customer wants it corrected, so it is time-sensitive but not an emergency outage."
+        "reasoning": "The renewal happened recently and the customer wants it corrected, so it should be handled promptly. It is not an emergency outage or immediate safety issue."
       },
       "refund": {
         "answer": true,
-        "reasoning": "Asking to undo a renewal that already occurred implies reversing the associated charge, which is effectively a refund request."
+        "reasoning": "Asking to undo a renewal implies reversing the associated charge, which is effectively a refund request. The customer is seeking correction of a payment made after cancellation."
       }
     }
   },
-  "wall_ms": 13309,
-  "recorded_at": "2026-12-06 20:10:30",
+  "wall_ms": 12007,
+  "recorded_at": "2026-12-07 08:00:17",
   "replayed": false
 }
