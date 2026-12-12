@@ -7,7 +7,7 @@
     "build": "slidev build",
     "export": "slidev export",
     "export:png": "slidev export --format png --output exports/png --range 1-30",
-    "export:pdf": "slidev export --format pdf --output exports/deck.pdf"
+    "export:pdf": "slidev export --format pdf --output Stop_Paying_Your_LLM_to_Pick_Decision_Models_in_2026.pdf"
   },
   "dependencies": {
     "@slidev/cli": "latest",

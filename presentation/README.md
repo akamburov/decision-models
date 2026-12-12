@@ -47,6 +47,6 @@
 - [x] Munito access verified (pplx-decider v1.3 answers in about 0.3 s)
 - [x] Demo built: `demo/` (web page, 5 scenarios, live escalation, replay). Run instructions in `demo/README.md`
 - [x] Laya container built and measured (multilingual only; ~195 ms EN / ~220 ms BG on CPU on 5 Dec, 1.8 GB RAM). See `demo/bench/RESULTS.md`
-- [x] Full deck: `slides/slides.md`, 30 slides (5 of them memes), Bulgarian speaker notes, teal accent. `npm run dev` / `npm run export:pdf`
+- [x] Full deck: `slides/slides.md`, 30 slides (5 of them memes), Bulgarian speaker notes, teal accent. `npm run dev` / `npm run export:pdf` (writes `slides/Stop_Paying_Your_LLM_to_Pick_Decision_Models_in_2026.pdf`, committed)
 - [ ] Rehearse (Qwen worked on 5 Dec; scenario 2 takes 10–18 s on the LLM side, keep Replay ready)
 - [x] Commit and push
